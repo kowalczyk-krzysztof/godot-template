@@ -1,0 +1,16 @@
+{
+  "source": ".agents/skills/registry.tsv",
+  "generated_by": "tools/agent_map.sh --format json",
+  "areas": [
+    {"area": "boot/main scene", "entries": ["scenes/main.tscn", "scenes/main.gd"], "suite": "tests/TemplateTest.gd", "aliases": ["boot", "main scene"]},
+    {"area": "tests", "entries": ["tests/game_suite.gd", "tests/game_fixture.gd", "tools/test.sh"], "suite": "none (third-party runner)", "aliases": ["test runner", "testing", "suite"]},
+    {"area": "tooling", "entries": [".godot-version", ".gdtoolkit-version", "project.godot", "setup.sh", "tools/bootstrap.sh", "tools/scaffold.sh", "tools/validate.sh", "tools/agent_map.sh", "tools/test_agent_map.sh", "tools/new_area.sh", "tools/rename.sh", "tools/check_godot_project.gd", "tools/check_steam_vdf.gd"], "suite": "tests/TemplateTest.gd, tests/SkillCheckerTest.gd", "aliases": ["tooling", "project checker", "validation"]},
+    {"area": "i18n", "entries": ["i18n/game.pot", "i18n/game_pl.po"], "suite": "tests/LocalizationTest.gd, placeholders: tools/validate.sh", "aliases": ["localization", "translation"]},
+    {"area": "ui", "entries": ["ui/components/button/button_base.gd", "ui/theme/theme.gd"], "suite": "tests/AudioTest.gd", "aliases": ["ui"]},
+    {"area": "steam", "entries": ["steam/README.md", "steam/*.vdf", "export_presets.cfg", "tools/check_steam_vdf.gd", ".agents/skills/steam-publish/SKILL.md"], "suite": "tests/SkillCheckerTest.gd; manually run the Godot checker, then verify on the Steam partner site", "aliases": ["steam", "depot"]},
+    {"area": "agent skills", "entries": [".agents/skills/registry.tsv", ".agents/skills/README.md", "tools/agent_map.sh", "tools/test_agent_map.sh", ".agents/skills/godot-gdscript/SKILL.md"], "suite": "tests/SkillCheckerTest.gd", "aliases": ["skills", "agent map", "routing"]},
+    {"area": "game", "entries": ["game/debug_provider.gd", "game/locale_loader.gd"], "suite": "tests/DebugProviderTest.gd, tests/LocalizationTest.gd", "aliases": ["debug provider", "locale loader"]},
+    {"area": "audio", "entries": ["audio/audio_manager.gd", "scenes/main.gd"], "suite": "tests/AudioTest.gd, tests/TemplateTest.gd", "aliases": ["audio", "music", "sfx"]},
+    {"area": "debug console", "entries": ["addons/dev_console/console.gd"], "suite": "tests/ConsoleTest.gd", "aliases": ["console", "debug console"]}
+  ]
+}

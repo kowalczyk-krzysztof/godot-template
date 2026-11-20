@@ -1,0 +1,104 @@
+Proprietary License
+
+Copyright © <YEAR> <AUTHOR_NAME> <AUTHOR_EMAIL>. All rights reserved.
+
+1. Ownership
+
+This software, including but not limited to its source code, game logic, scripts, artwork, graphics, designs, assets, written content, documentation, project structure, and other original materials (collectively, the "Software"), is the exclusive intellectual property of <AUTHOR_NAME> ("the Copyright Holder"), except for third-party materials governed by their respective licenses.
+
+No ownership rights are transferred to any person or entity through the purchase, download, receipt, or use of the Software.
+
+Template files this project was built from remain governed by the template license (LICENSE).
+
+2. Grant of Limited License
+
+Subject to compliance with the terms of this license, the Copyright Holder grants the original recipient of the Software a limited, non-exclusive, non-transferable, non-sublicensable license to:
+
+Install and play the finished game for personal entertainment.
+
+Modify the Software for personal, non-commercial use.
+
+This license does not transfer ownership of the Software or any underlying intellectual property.
+
+3. Restrictions
+
+Without prior written permission from the Copyright Holder, you may not:
+
+Redistribute, republish, share, or make the Software available to third parties, in whole or in part.
+
+Sell, resell, rent, lease, sublicense, or otherwise commercially distribute the Software as a standalone product.
+
+Publish or distribute modified versions of the Software.
+
+Upload the Software or substantial portions of it to public repositories, asset stores, or file-sharing platforms.
+
+Claim authorship or ownership of the Software or its included materials.
+
+Remove or alter copyright notices, proprietary notices, or other ownership information included with the Software.
+
+These restrictions apply to the Software as received and to any modified copies.
+
+4. Third-Party Materials
+
+This license applies only to materials owned by the Copyright Holder.
+
+Third-party software, libraries, assets, fonts, plugins, and other materials included with or used by the Software remain subject to their respective licenses and terms.
+
+Nothing in this license overrides, restricts, or replaces rights granted under applicable third-party licenses.
+
+A list of applicable third-party materials and their licenses, where relevant, is provided in THIRD_PARTY_ASSETS.md.
+
+5. Godot Engine
+
+This Software is developed using the Godot Engine, which is distributed under the MIT License.
+
+The Godot Engine, its source code, binaries, and bundled third-party libraries are governed by their own respective licenses and are not covered by this proprietary license.
+
+Nothing in this license is intended to restrict rights granted under the Godot Engine's MIT License or any other applicable third-party license.
+
+The Godot Engine license and additional licensing information can be found at:
+
+<https://godotengine.org/license/>
+
+6. Copyright and Attribution
+
+All original materials included in the Software remain the property of the Copyright Holder.
+
+No permission granted under this license transfers ownership of the Software's original components or permits redistribution of the Software itself.
+
+7. Termination
+
+The rights granted under this license automatically terminate if you violate any of its terms.
+
+Upon termination, you must cease any use of the Software that is no longer authorized under this license and destroy or delete copies of the Software in your possession, except where retention is required by applicable law.
+
+Termination does not affect rights or obligations that accrued before termination.
+
+8. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT, TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.
+
+THE COPYRIGHT HOLDER DOES NOT WARRANT THAT THE SOFTWARE WILL BE ERROR-FREE, UNINTERRUPTED, OR SUITABLE FOR ANY PARTICULAR PURPOSE.
+
+9. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, PROFITS, REVENUE, OR BUSINESS ARISING OUT OF OR IN CONNECTION WITH THE USE OF OR INABILITY TO USE THE SOFTWARE.
+
+NOTHING IN THIS LICENSE EXCLUDES OR LIMITS LIABILITY THAT CANNOT LAWFULLY BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.
+
+10. Applicable Law
+
+This license shall be governed by the laws applicable in the jurisdiction of the Copyright Holder, without prejudice to mandatory consumer protection laws or other mandatory legal provisions that may apply.
+
+If any provision of this license is found to be unenforceable or invalid, the remaining provisions shall remain in full force and effect.
+
+11. All Rights Reserved
+
+All rights not expressly granted under this license are reserved by the Copyright Holder.
+
+For permissions, licensing inquiries, or other questions regarding the Software, contact:
+
+<AUTHOR_NAME>
+<AUTHOR_EMAIL>
+
+Copyright © <YEAR> <AUTHOR_NAME>. All rights reserved.

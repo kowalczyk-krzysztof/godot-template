@@ -1,0 +1,16 @@
+// Windows depot. Stage the preset's .exe + .pck output under steam/content/windows/.
+"DepotBuild"
+{
+    "DepotID"     "<STEAM_DEPOT_WINDOWS>"   // must match the Depots entry in app_build.vdf
+
+    "ContentRoot" "content/windows/"
+
+    "FileMapping"
+    {
+        "LocalPath"  "*"
+        "DepotPath"  "."
+        "Recursive"  "1"
+    }
+
+    "FileExclusion" "*.pdb"   // drop debug symbols
+}

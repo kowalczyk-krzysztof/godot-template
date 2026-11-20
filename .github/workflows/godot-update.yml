@@ -1,0 +1,67 @@
+name: Weekly Godot Update Check
+
+on:
+  schedule:
+    # Weekly Godot update check (Mondays 06:10 UTC; off the hour to dodge CI load spikes); never auto-bumps.
+    - cron: "10 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  godot-update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5.1.0
+
+      - name: Check for newer Godot stable
+        id: update_check
+        run: |
+          set +e
+          tools/check_godot_update.sh > /tmp/godot_update.txt 2>&1
+          exit_code=$?
+          echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+          cat /tmp/godot_update.txt
+          if [ "$exit_code" -gt 1 ]; then
+            exit "$exit_code"
+          fi
+
+      - name: Report available update
+        if: steps.update_check.outputs.exit_code == '1'
+        uses: actions/github-script@v8.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('/tmp/godot_update.txt', 'utf8');
+            const title = 'Godot update available';
+            const label = 'godot-update';
+            const labelParams = {
+              owner: context.repo.owner, repo: context.repo.repo, name: label,
+            };
+            try {
+              await github.rest.issues.getLabel(labelParams);
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              try {
+                await github.rest.issues.createLabel({
+                  ...labelParams,
+                  color: '1d76db',
+                  description: 'Godot stable update notifications',
+                });
+              } catch (createError) {
+                if (createError.status !== 422) throw createError;
+                await github.rest.issues.getLabel(labelParams);
+              }
+            }
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo,
+              state: 'open', labels: label,
+            });
+            if (issues.data.length === 0) {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo,
+                title, body: '```\n' + body + '\n```\nUpgrade deliberately: bump `.godot-version`, then run `tools/validate.sh`.',
+                labels: [label],
+              });
+            }

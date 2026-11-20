@@ -1,0 +1,20 @@
+// SteamPipe app build for this project. Fill the bracketed IDs, then check with
+// tools/check_steam_vdf.gd (see ../steam/README.md); it must exit 0 before any upload.
+// Ships with "Preview" "1" so nothing can upload before the scripts are reviewed.
+"AppBuild"
+{
+    "AppID"       "<STEAM_APP_ID>"   // your numeric App ID from Steamworks
+    "Desc"        "1.0.0 launch build"   // internal only; shown in Your Builds
+
+    "ContentRoot" "content"          // depot scripts below override this per OS
+    "BuildOutput" "output"            // logs + chunk cache (gitignored, never commit)
+
+    "Preview"     "1"                // dry run: logs and manifest only; remove for the real upload
+
+    "Depots"
+    {
+        "<STEAM_DEPOT_WINDOWS>" "depot_build_windows.vdf"
+        "<STEAM_DEPOT_LINUX>"   "depot_build_linux.vdf"
+        "<STEAM_DEPOT_MACOS>"   "depot_build_macos.vdf"
+    }
+}

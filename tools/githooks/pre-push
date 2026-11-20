@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Pre-push guard: runs all validation checks before anything leaves the machine.
+# Installed by tools/install-hooks.sh via core.hooksPath. See tools/README.md
+# for prerequisites. Bypass a failing push with
+# git push --no-verify. Reproduce a failure with tools/validate.sh.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+if [ -t 2 ] && [ -z "${NO_COLOR:-}" ]; then
+	red=$'\033[1;31m'
+	reset=$'\033[0m'
+else
+	red=''
+	reset=''
+fi
+if ! "$ROOT/tools/validate.sh"; then
+	printf '%s\n' "${red}pre-push: validation failed; fix it, then push again (bypass: git push --no-verify).${reset}" >&2
+	exit 1
+fi

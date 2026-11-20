@@ -1,0 +1,55 @@
+name: validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5.1.0
+
+      - name: Read pinned Godot version
+        id: godot_version
+        run: echo "version=$(tr -d '[:space:]' < .godot-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Godot
+        uses: actions/cache@v5.1.0
+        with:
+          path: ~/godot-bin
+          key: godot-${{ steps.godot_version.outputs.version }}-linux
+
+      - name: Install Godot (exact pinned release)
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.godot_version.outputs.version }}"
+          mkdir -p ~/godot-bin
+          if [ ! -x ~/godot-bin/Godot_v${VERSION}_linux.x86_64 ]; then
+            curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${VERSION}/Godot_v${VERSION}_linux.x86_64.zip"
+            unzip -o /tmp/godot.zip -d ~/godot-bin
+          fi
+          echo "GODOT_BIN=$HOME/godot-bin/Godot_v${VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Read pinned gdtoolkit version
+        id: gdtoolkit_version
+        run: echo "version=$(tr -d '[:space:]' < .gdtoolkit-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Install gdtoolkit (lint)
+        run: pip install "gdtoolkit==${{ steps.gdtoolkit_version.outputs.version }}"
+
+      - name: Run validation
+        run: |
+          set -o pipefail
+          tools/validate.sh 2>&1 | tee "$RUNNER_TEMP/validation.log"
+
+      - name: Upload validation log on failure
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: check-log
+          path: |
+            ${{ runner.temp }}/validation.log
+          if-no-files-found: error

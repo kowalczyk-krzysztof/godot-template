@@ -1,0 +1,16 @@
+// macOS depot. Unzip the macOS Steam preset into steam/content/macos/
+// (Steam uploads the bundle, never the .dmg; point the launch option
+// at the .app, not the binary inside it).
+"DepotBuild"
+{
+    "DepotID"     "<STEAM_DEPOT_MACOS>"   // must match the Depots entry in app_build.vdf
+
+    "ContentRoot" "content/macos/"
+
+    "FileMapping"
+    {
+        "LocalPath"  "*"
+        "DepotPath"  "."
+        "Recursive"  "1"   // picks up the whole .app bundle tree
+    }
+}

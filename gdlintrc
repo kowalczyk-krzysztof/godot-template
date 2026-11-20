@@ -1,0 +1,4 @@
+function-arguments-number: 8
+excluded_directories: !!set
+  .git: null
+  .godot: null

@@ -1,0 +1,14 @@
+// Linux depot. Stage the preset's .x86_64 + .pck output under steam/content/linux/.
+"DepotBuild"
+{
+    "DepotID"     "<STEAM_DEPOT_LINUX>"   // must match the Depots entry in app_build.vdf
+
+    "ContentRoot" "content/linux/"
+
+    "FileMapping"
+    {
+        "LocalPath"  "*"
+        "DepotPath"  "."
+        "Recursive"  "1"
+    }
+}

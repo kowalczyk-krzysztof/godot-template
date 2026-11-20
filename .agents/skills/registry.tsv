@@ -1,0 +1,266 @@
+# Canonical agent metadata registry. Fields are separated by literal TAB characters.
+# category<TAB>name | skill<TAB>name<TAB>category<TAB>summary<TAB>description
+# route<TAB>glob<TAB>skill-or--<TAB>note-or--
+# special_route<TAB>id<TAB>heading<TAB>message; special_alias<TAB>id<TAB>glob; special_file<TAB>id<TAB>path
+# area<TAB>name<TAB>suite; area_entry<TAB>name<TAB>path; area_alias<TAB>name<TAB>alias
+category	Gameplay and interaction
+category	UI and presentation
+category	Scripting and project structure
+category	Content and delivery
+skill	godot-2d-movement	Gameplay and interaction	2D script-driven (kinematic) character motion with CharacterBody2D.	Implement 2D kinematic (script-driven, not physics-simulated) character movement in Godot 4.7 with CharacterBody2D and move_and_slide(): platformer run/jump with gravity, top-down 8-direction motion, slope handling, and reading collisions. Use when coding a 2D player or enemy controller, a platformer or top-down character, or fixing move_and_slide()/ is_on_floor() behavior in a .tscn with a CharacterBody2D.
+skill	godot-3d-essentials	Gameplay and interaction	Node3D transforms, cameras, lights, and environments.	Set up a Godot 4.7 3D scene: Node3D transforms, Camera3D, lighting (DirectionalLight3D/OmniLight3D), WorldEnvironment for sky/ambient/tone mapping/post-processing, MeshInstance3D materials, and GridMap for tile-based 3D levels. Use when building a 3D scene in a Godot project, placing cameras/lights, configuring environment and post-processing, or working with Node3D/.tscn 3D content and GridMap.
+skill	godot-animation	Gameplay and interaction	AnimationPlayer clips, state machines, and Tweens.	Animate in Godot 4.7 three ways: AnimationPlayer for keyframed clips (including Call Method tracks), AnimationTree with state machines and blend spaces for character animation, and Tween for short procedural/UI tweens via create_tween(). Use when working with AnimationPlayer/AnimationTree nodes in a .tscn, blending character states, sprite-sheet animation, or code-driven Tweens.
+skill	godot-camera-systems	Gameplay and interaction	follow cameras, deadzones, look-ahead, limits, and handoffs; original work, no third-party material.	Follow cameras in Godot 4.7: smoothing, deadzones via drag margins, look-ahead that leaves the shake offset alone, limits, and single-active-camera transitions. Use for 2D follow, platformer cameras, SpringArm3D third-person, or camera swaps. Not for shake juice (game-feel), HUD layout (this template's ui/ design system; outside this repo, your own UI code), or tween APIs (godot-animation).
+skill	game-feel	Gameplay and interaction	hit-stop, screen shake, easing, and juice with accessibility toggles, original work.	Juice for a working mechanic in Godot 4.7: trauma shake that owns only the camera offset, overlapping-safe hit-stop, squash-and-stretch pops, flash, knockback, and number pops, plus accessibility toggles. Use when hits, jumps, or pickups work but feel flat. Not for camera follow and framing (godot-camera-systems), tween APIs (godot-animation), or HUD layout.
+skill	godot-input-handling	Gameplay and interaction	InputMap actions, buffering, persisted rebinds, deadzones, glyph prompts, and accessibility; original work, no third-party material.	InputMap actions in Godot 4.7: keyboard, mouse, and gamepad through actions only, echo discipline, physics-tied buffering, persisted rebinding, radial deadzones, glyph prompts, and hold-vs-toggle accessibility. Use when wiring gameplay input, rebindable controls, or multi-device prompts. Not for the `console_toggle` action, native LineEdit editing, or HUD layout.
+skill	godot-multiplayer	Gameplay and interaction	ENet peers, RPCs (remote procedure calls), authority, and state replication.	Build networked games with Godot 4.7 high-level multiplayer: set up an ENetMultiplayerPeer server/client, define RPCs (remote procedure calls) with the @rpc annotation (call via rpc()/rpc_id()), set per-node multiplayer authority, and replicate state with MultiplayerSpawner and MultiplayerSynchronizer. Use when adding multiplayer/networking to a Godot project, writing @rpc functions, or syncing player/world state across peers.
+skill	godot-physics	Gameplay and interaction	bodies, layers, areas, and raycasts in 2D and 3D.	Use Godot 4.7 physics bodies and detection in 2D and 3D: RigidBody, StaticBody, Area, and CharacterBody; collision layers vs masks; contact/overlap signals; and raycasts (RayCast nodes and direct space-state queries). Use when configuring collision layers/masks, detecting overlaps with Area2D/Area3D, applying forces to a RigidBody, or casting rays in a Godot project (.tscn with physics bodies), including 3D projects running Jolt Physics, the default 3D engine for projects created in 4.6+.
+skill	godot-signals-groups	Gameplay and interaction	decoupled events with signals and groups.	Build event-driven, decoupled Godot 4.7 gameplay with signals and node groups: declare and emit custom signals, connect with Callables (including bind/one-shot), and broadcast to many nodes via groups and call_group. Use when wiring node communication in a Godot project, replacing tight references with signals, emitting/connecting events, or porting 3.x connect("sig", self, "method") code.
+skill	godot-tilemap	Gameplay and interaction	tile-based 2D levels with TileMapLayer and TileSet.	Build and edit tile-based 2D levels in Godot 4.7 with TileMapLayer and TileSet: paint layers, set up collision/navigation/custom-data on tiles, autotile with terrain sets, and read/write cells from code (set_cell, get_cell_tile_data, local_to_map). Use when working with TileMapLayer nodes, .tres TileSets, autotiling, or migrating a deprecated TileMap node to TileMapLayer.
+skill	godot-ui-control	UI and presentation	Control-node interfaces with anchors and offsets.	Build Godot 4.7 user interfaces with Control nodes: anchors and offsets for responsive layout, Container nodes (VBox/HBox/Grid/Margin) for automatic arrangement, Theme resources for consistent styling, and keyboard/gamepad focus navigation. Use when laying out a HUD, menu, or UI in a Godot project, working with Control/Container nodes, anchors, themes, or focus in a .tscn.
+skill	godot-audio	UI and presentation	players, audio buses (mixing channels), and beat-synced playback.	Play and mix audio in Godot 4.7: AudioStreamPlayer (2D/3D variants), audio buses with volume/mute and effects, music vs SFX routing, decibel (dB)/linear volume, and precise sync-to-beat playback timing. Use when playing sounds or music in a Godot project, routing AudioStreamPlayer nodes to buses, adjusting bus volume via AudioServer, or syncing gameplay to the beat.
+skill	godot-shaders	UI and presentation	canvas_item and spatial shaders in Godot Shading Language.	Write Godot 4.7 shaders in the Godot Shading Language: canvas_item shaders for 2D and spatial shaders for 3D, with vertex/fragment functions, uniforms (source_color, hint_range), TIME/UV animation, and screen-reading via hint_screen_texture. Use when authoring .gdshader files, writing fragment/vertex code, making 2D/3D visual effects, or porting 3.x shaders (SCREEN_TEXTURE, hint_color) to 4.x.
+skill	godot-csharp	Scripting and project structure	C# patterns for Godot, lifecycle, exports, and signals.	Use C#/.NET in Godot 4.7: partial classes extending nodes, the PascalCase lifecycle (_Ready/_Process/_PhysicsProcess), [Export] fields, [Signal] delegates as C# events, type-safe node lookup, and calling between C# and GDScript. Use when writing Godot game code in C# (.cs files, .csproj), needing the Godot .NET build, converting GDScript patterns to C#, or wiring Godot signals as C# events.
+skill	godot-gdscript	Scripting and project structure	idiomatic GDScript, typing, lifecycle, and signals.	Write idiomatic GDScript for Godot 4.7: static typing, the node lifecycle (_ready/_process/_physics_process), @export/@onready/@tool annotations, signals, and await for asynchronous flow. Use when editing .gd scripts in a Godot project (project.godot), writing or debugging GDScript, or porting 3.x GDScript to 4.x (function signatures, yield to await, export to @export).
+skill	godot-nodes-scenes	Scripting and project structure	scene composition, instancing, and autoloads.	Structure a Godot 4.7 project with the scene tree and node composition: build reusable scenes, instance PackedScenes at runtime, navigate the tree safely, and register autoload singletons. Use when designing .tscn scenes, deciding how to split nodes, spawning instances with instantiate(), wiring autoloads, or fixing "node not found"/freed-node errors in a Godot project.
+skill	godot-resources	Scripting and project structure	typed data resources, `.tres` files, and loading.	Design data-driven Godot 4.7 games with custom Resource classes: define typed data with class_name + @export, save/load .tres/.res files, instance and duplicate resources, and load on demand with ResourceLoader (including threaded loading). Use when modeling items/stats/configs as data in a Godot project, creating .tres resources, or working with custom Resource subclasses and ResourceLoader/ResourceSaver.
+skill	godot-gdscript-headless-testing	Scripting and project structure	headless test runs for CI (continuous integration).	Run GDScript test suites from the command line with GdUnit4 headless (`GdUnitCmdTool`), with a real process exit code so CI (continuous integration) can validate merges. Use when a Godot project needs unit tests without opening the editor, when wiring a CI job (GitHub Actions or similar) that must fail the build on a failing `.gd` test, or when a headless test run refuses to start, hangs, or exits 0 despite failures.
+skill	godot-i18n	Content and delivery	user-facing copy through tr(), `.pot`/`.po` catalogs, and the LocaleLoader pipeline.	Localize a Godot 4.7 game through the template pipeline: source-English tr() strings with a .pot template, per-locale .po catalogs, and LocaleLoader (LOCALES table, endonyms, fallback, OS locale). Use when adding UI copy, adding a locale, or fixing missing translations.
+skill	godot-export	Content and delivery	export templates, presets, and headless CI builds.	Export and build a Godot 4.7 project for distribution: install export templates, define export presets (Windows/macOS/Linux/Web/Android), run headless command-line exports for CI, and handle web (HTML5) COOP/COEP (cross-origin isolation headers) and dedicated-server/headless builds. Use when exporting a Godot game, configuring export_presets.cfg, building for web/desktop/mobile, or automating builds from the command line.
+skill	save-systems	Content and delivery	crash-safe saves with versioned migration, original work.	Save and load for Godot 4.7: versioned JSON snapshots, atomic writes with backups, migration chains, slots and throttled autosave, and headless round-trip tests through the project test runner. Use for save/load, continue buttons, crash-safe writes, or saves that break after a patch. Not for the data model itself (godot-resources) or Steam Cloud integration; see Valve's [Steam Cloud documentation](https://partner.steamgames.com/doc/features/cloud).
+skill	steam-publish	Content and delivery	Steam/SteamPipe uploads with SteamCMD and VDF build scripts, original work. Needs the user's partner account, App ID, and secrets; never commit those.	Publishes or updates a game on Steam with Steamworks and SteamPipe: depots, app_build .vdf (Valve KeyValues) scripts, steamcmd uploads, beta branches, SetLive, store review and Coming Soon. Use for steamcmd, ContentBuilder, "Failed to get application info", Steam Deck Verified or "ship it on Steam". Not for itch.io uploads or Steamworks SDK calls in game code.
+skill	performance-optimization	Content and delivery	measure-first frame-rate work with Godot 4.7 profiler guidance, original work.	Finds and fixes game frame-rate problems by measurement: turn the complaint into a millisecond budget, split CPU from GPU with the Godot profilers, fix the single biggest cost, and re-measure on the same scene. Use for a low frame rate (FPS), stutter, first-use hitches, or requests to optimize or profile. Not for physics stability, install size, network lag, or shader maths.
+skill	blender-mcp	Content and delivery	Blender 3D work through the live `mcp__blender` bridge tools, never the headless Blender CLI.	Blender 3D work via the live MCP (Model Context Protocol) bridge (Blender, bpy, .blend, 3D modeling, rendering, animation, materials). Use mcp__blender.* bridge tools, never headless blender CLI.
+route	*3d*movement*	godot-3d-essentials	Dimensioned 3D controllers take priority over generic movement.
+route	*3d*controller*	godot-3d-essentials	Dimensioned 3D controllers take priority over generic movement.
+route	*third-person*	godot-3d-essentials	Dimensioned 3D controllers take priority over generic movement.
+route	*2d*controller*	godot-2d-movement	-
+route	*character-controller*	-	Require 2D or 3D qualification.
+route	*charactercontroller*	-	Require 2D or 3D qualification.
+route	*movement*	godot-2d-movement	-
+route	*platformer*	godot-2d-movement	-
+route	*top-down*	godot-2d-movement	-
+route	*characterbody2d*	godot-2d-movement	-
+route	*camera3d*	godot-3d-essentials	-
+route	*camera-3d*	godot-3d-essentials	-
+route	*camera*	godot-camera-systems	-
+route	*follow*	godot-camera-systems	-
+route	*springarm*	godot-camera-systems	-
+route	*drag-margin*	godot-camera-systems	-
+route	*feel*	game-feel	-
+route	*juice*	game-feel	-
+route	*shake*	game-feel	-
+route	*hit-stop*	game-feel	-
+route	*knockback*	game-feel	-
+route	*transaction*	-	Database transaction is not the game-input skill.
+route	*input*	godot-input-handling	-
+route	*rebind*	godot-input-handling	-
+route	*gamepad*	godot-input-handling	-
+route	controller	godot-input-handling	-
+route	action	godot-input-handling	-
+route	action-*	godot-input-handling	-
+route	*-action	godot-input-handling	-
+route	*-action-*	godot-input-handling	-
+route	actions	godot-input-handling	-
+route	actions-*	godot-input-handling	-
+route	*-actions	godot-input-handling	-
+route	*-actions-*	godot-input-handling	-
+route	*interaction*	godot-input-handling	-
+route	*signal*	godot-signals-groups	-
+route	*group*	godot-signals-groups	-
+route	*3d*scene*	godot-3d-essentials	-
+route	*scene*3d*	godot-3d-essentials	-
+route	*node*	godot-nodes-scenes	-
+route	*scene*	godot-nodes-scenes	-
+route	*instance*	godot-nodes-scenes	-
+route	*autoload*	godot-nodes-scenes	-
+route	*anim*	godot-animation	-
+route	*tween*	godot-animation	-
+route	*sprite*	godot-animation	-
+route	*physic*	godot-physics	-
+route	*collision*	godot-physics	-
+route	*raycast*	godot-physics	-
+route	*area*	godot-physics	-
+route	*rigid*	godot-physics	-
+route	*jolt*	godot-physics	-
+route	*3d*	godot-3d-essentials	-
+route	*light*	godot-3d-essentials	-
+route	*environment*	godot-3d-essentials	-
+route	*gridmap*	godot-3d-essentials	-
+route	*material*	godot-3d-essentials	-
+route	*mesh*	godot-3d-essentials	-
+route	*save*	save-systems	-
+route	*saving*	save-systems	-
+route	*saved*	save-systems	-
+route	*slot*	save-systems	-
+route	*autosave*	save-systems	-
+route	*migrat*	save-systems	-
+route	*persist*	save-systems	-
+route	*resource*	godot-resources	-
+route	load	godot-resources	-
+route	*preload*	godot-resources	-
+route	*reload*	godot-resources	-
+route	*loader*	godot-resources	-
+route	*loading*	godot-resources	-
+route	*unload*	godot-resources	-
+route	*shader*	godot-shaders	-
+route	*canvas-item*	godot-shaders	-
+route	*spatial-shader*	godot-shaders	-
+route	*audio*	godot-audio	-
+route	*music*	godot-audio	-
+route	*sfx*	godot-audio	-
+route	*bus*	godot-audio	-
+route	*multiplayer*	godot-multiplayer	-
+route	*rpc*	godot-multiplayer	-
+route	*enet*	godot-multiplayer	-
+route	*synchronizer*	godot-multiplayer	-
+route	*spawner*	godot-multiplayer	-
+route	*tilemap*	godot-tilemap	-
+route	*tile*	godot-tilemap	-
+route	*i18n*	godot-i18n	-
+route	*l10n*	godot-i18n	-
+route	*locale*	godot-i18n	-
+route	*localiz*	godot-i18n	-
+route	*localis*	godot-i18n	-
+route	*translat*	godot-i18n	-
+route	*gettext*	godot-i18n	-
+route	*endonym*	godot-i18n	-
+route	*export*	godot-export	-
+route	*build*	godot-export	-
+route	*preset*	godot-export	-
+route	*html5*	godot-export	-
+route	*web-export*	godot-export	-
+route	*steam*	steam-publish	-
+route	*depot*	steam-publish	-
+route	*vdf*	steam-publish	-
+route	test	godot-gdscript-headless-testing	-
+route	*headless*	godot-gdscript-headless-testing	-
+route	*test-runner*	godot-gdscript-headless-testing	-
+route	*suite*	godot-gdscript-headless-testing	-
+route	*tests*	godot-gdscript-headless-testing	-
+route	*testing*	godot-gdscript-headless-testing	-
+route	ui	godot-ui-control	-
+route	ui-*	godot-ui-control	-
+route	ui_*	godot-ui-control	-
+route	*-ui	godot-ui-control	-
+route	*_ui	godot-ui-control	-
+route	*[-_/]ui	godot-ui-control	-
+route	ui[-_/]*	godot-ui-control	-
+route	*[-_/]ui[-_/]*	godot-ui-control	-
+route	*hud*	godot-ui-control	-
+route	*theme*	godot-ui-control	-
+route	*control*	godot-ui-control	-
+route	*button*	godot-ui-control	-
+route	*layout*	godot-ui-control	-
+route	*font*	godot-ui-control	-
+route	*typography*	godot-ui-control	-
+route	*setting*	godot-ui-control	-
+route	*modal*	godot-ui-control	-
+route	*menu*	godot-ui-control	-
+route	*c#*	godot-csharp	-
+route	*csharp*	godot-csharp	-
+route	*dotnet*	godot-csharp	-
+route	*perf*	performance-optimization	-
+route	*optim*	performance-optimization	-
+route	*latenc*	performance-optimization	-
+route	*fps*	performance-optimization	-
+route	*stutter*	performance-optimization	-
+route	*hitch*	performance-optimization	-
+route	*jank*	performance-optimization	-
+route	*framedrop*	performance-optimization	-
+route	*frame-drop*	performance-optimization	-
+route	*check-godot-project*	godot-gdscript	-
+route	*godot-project-checker*	godot-gdscript	-
+route	*project-reference-checker*	godot-gdscript	-
+route	*gdscript*	godot-gdscript	-
+route	*typing*	godot-gdscript	-
+route	*lifecycle*	godot-gdscript	-
+route	*await*	godot-gdscript	-
+route	*blender*	blender-mcp	-
+route	*blend*	blender-mcp	-
+route	*bpy*	blender-mcp	-
+hint	'load' and 'test' match exactly (download/latest stay no-match); save+resource queries route to save-systems
+special_route	special-1	cross-cutting project guidance	no feature skill; follow the project contribution and style guides
+special_alias	special-1	rules
+special_alias	special-1	conventions
+special_file	special-1	AGENTS.md
+special_file	special-1	docs/CONTRIBUTING.md
+special_file	special-1	docs/STYLE.md
+special_route	special-2	cross-cutting review workflow (no single subsystem area)	no feature skill; follow the repository review guide
+special_alias	special-2	review
+special_alias	special-2	audit
+special_alias	special-2	code-review
+special_alias	special-2	code-audit
+special_file	special-2	docs/REVIEW.md
+special_file	special-2	docs/ARCHITECTURE.md
+special_file	special-2	docs/MODULES.md
+area	boot/main scene	tests/TemplateTest.gd
+area_entry	boot/main scene	scenes/main.tscn
+area_entry	boot/main scene	scenes/main.gd
+area_alias	boot/main scene	boot
+area_alias	boot/main scene	main scene
+area	tests	none (third-party runner)
+area_entry	tests	tests/game_suite.gd
+area_entry	tests	tests/game_fixture.gd
+area_entry	tests	tools/test.sh
+area_alias	tests	test runner
+area_alias	tests	testing
+area_alias	tests	suite
+area	tooling	tests/TemplateTest.gd, tests/SkillCheckerTest.gd
+area_entry	tooling	.godot-version
+area_entry	tooling	.gdtoolkit-version
+area_entry	tooling	project.godot
+area_entry	tooling	setup.sh
+area_entry	tooling	tools/bootstrap.sh
+area_entry	tooling	tools/scaffold.sh
+area_entry	tooling	tools/validate.sh
+area_entry	tooling	tools/agent_map.sh
+area_entry	tooling	tools/test_agent_map.sh
+area_entry	tooling	tools/new_area.sh
+area_entry	tooling	tools/rename.sh
+area_entry	tooling	tools/check_godot_project.gd
+area_entry	tooling	tools/check_steam_vdf.gd
+area_alias	tooling	tooling
+area_alias	tooling	project checker
+area_alias	tooling	validation
+area	i18n	tests/LocalizationTest.gd, placeholders: tools/validate.sh
+area_entry	i18n	i18n/game.pot
+area_entry	i18n	i18n/game_pl.po
+area_alias	i18n	localization
+area_alias	i18n	translation
+area	ui	tests/AudioTest.gd
+area_entry	ui	ui/components/button/button_base.gd
+area_entry	ui	ui/theme/theme.gd
+area_alias	ui	ui
+area	steam	tests/SkillCheckerTest.gd; manually run the Godot checker, then verify on the Steam partner site
+area_entry	steam	steam/README.md
+area_entry	steam	steam/*.vdf
+area_entry	steam	export_presets.cfg
+area_entry	steam	tools/check_steam_vdf.gd
+area_entry	steam	.agents/skills/steam-publish/SKILL.md
+area_alias	steam	steam
+area_alias	steam	depot
+area	agent skills	tests/SkillCheckerTest.gd
+area_entry	agent skills	.agents/skills/registry.tsv
+area_entry	agent skills	.agents/skills/README.md
+area_entry	agent skills	tools/agent_map.sh
+area_entry	agent skills	tools/test_agent_map.sh
+area_entry	agent skills	.agents/skills/godot-gdscript/SKILL.md
+area_alias	agent skills	skills
+area_alias	agent skills	agent map
+area_alias	agent skills	routing
+area	game	tests/DebugProviderTest.gd, tests/LocalizationTest.gd
+area_entry	game	game/debug_provider.gd
+area_entry	game	game/locale_loader.gd
+area_alias	game	debug provider
+area_alias	game	locale loader
+area	audio	tests/AudioTest.gd, tests/TemplateTest.gd
+area_entry	audio	audio/audio_manager.gd
+area_entry	audio	scenes/main.gd
+area_alias	audio	audio
+area_alias	audio	music
+area_alias	audio	sfx
+area	debug console	tests/ConsoleTest.gd
+area_entry	debug console	addons/dev_console/console.gd
+area_alias	debug console	console
+area_alias	debug console	debug console

@@ -1,0 +1,7 @@
+# Normalize line endings on checkout: shell scripts and the versioned
+# hook must stay LF everywhere, or the shebang breaks on Windows
+# checkouts with core.autocrlf=true. Everything else follows the
+# platform default via auto.
+* text=auto
+*.sh text eol=lf
+tools/githooks/pre-push text eol=lf
